@@ -1,14 +1,107 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="page">
-      <!-- Перенесите вашу верстку. Удалите статичные данные. Подключите скрипт -->
-    </div>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор даты и времени — FORMA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+    <header class="site-header">
+        <div class="container header-content">
+            <span class="logo">FORMA</span>
+            <div class="header-actions">
+                <span class="header-caption">Онлайн-запись</span>
+                <button class="button button-primary" type="button">На главную</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="booking-progress" aria-label="Этапы записи">
+        <ol class="container progress-list">
+            <li class="progress-item progress-complete">
+                <span class="step-number" aria-hidden="true">✓</span>
+                <span>Мастер</span>
+            </li>
+            <li class="progress-item progress-complete">
+                <span class="step-number" aria-hidden="true">✓</span>
+                <span>Услуга</span>
+            </li>
+            <li class="progress-item progress-current" aria-current="step">
+                <span class="step-number">3</span>
+                <span>Дата и время</span>
+            </li>
+            <li class="progress-item">
+                <span class="step-number">4</span>
+                <span>Контакты</span>
+            </li>
+            <li class="progress-item">
+                <span class="step-number">5</span>
+                <span>Подтверждение</span>
+            </li>
+        </ol>
+    </nav>
+
+    <main class="container booking-main">
+        <p class="step-label">ШАГ 3 ИЗ 5</p>
+        <h1 class="page-title">Выберите дату и время</h1>
+        <p class="page-description">Свободные слоты с учётом продолжительности выбранной услуги.</p>
+
+        <div class="booking-layout">
+            <section class="panel calendar-panel" aria-labelledby="calendar-title">
+                <div class="calendar-heading">
+                    <h2 class="panel-title" id="calendar-title"></h2>
+                    <div class="month-navigation" aria-label="Переключение месяца">
+                        <button class="month-button" id="prev-month" type="button" aria-label="Предыдущий месяц">‹</button>
+                        <button class="month-button" id="next-month" type="button" aria-label="Следующий месяц">›</button>
+                    </div>
+                </div>
+                <div class="weekdays">
+                    <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span>
+                    <span>Пт</span><span>Сб</span><span>Вс</span>
+                </div>
+                <div class="calendar-grid" id="calendar-grid" role="group" aria-label="Дни месяца"></div>
+                <p class="panel-note">Прошедшие даты недоступны для записи.</p>
+            </section>
+
+            <section class="panel time-panel" aria-label="Доступное время">
+                <h2 class="panel-title" id="time-title"></h2>
+                <div id="time-content" aria-live="polite"></div>
+            </section>
+        </div>
+
+        <div class="booking-actions bottom-bar">
+            <button class="button button-secondary back-button" type="button">Назад</button>
+            <div class="booking-selection" aria-live="polite">
+                <p class="selection-label">Выбранная дата и время</p>
+                <p class="selection-value" id="selection-value"></p>
+            </div>
+            <button class="button button-primary next-button" type="button" id="continue-button" disabled>Далее</button>
+        </div>
+        <p class="selection-status" id="selection-status" role="status" hidden></p>
+        <noscript><p>Для выбора даты и времени включите JavaScript.</p></noscript>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-columns">
+                <div class="footer-brand">
+                    <span class="logo footer-logo">FORMA</span>
+                    <p class="footer-description">Барбершоп и студия стиля</p>
+                </div>
+                <div class="footer-info">
+                    <h2 class="footer-heading">Контакты</h2>
+                    <p>Нижний Новгород, центр города</p>
+                    <p>Запись только онлайн</p>
+                </div>
+                <div class="footer-info">
+                    <h2 class="footer-heading">Режим работы</h2>
+                    <p>Ежедневно, 08:00–20:00</p>
+                </div>
+            </div>
+            <p class="copyright">© 2026 FORMA · Учебный проект</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
 </html>
