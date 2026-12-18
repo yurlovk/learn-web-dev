@@ -1,26 +1,151 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <!--
-      ЗАДАНИЕ
-      ========
-      Сверстать страницу выбора даты и времени по своему макету.
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор даты и времени — FORMA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+    <header class="site-header">
+        <div class="container header-content">
+            <span class="logo">FORMA</span>
+            <div class="header-actions">
+                <span class="header-caption">Онлайн-запись</span>
+                <button class="button button-primary" type="button">На главную</button>
+            </div>
+        </div>
+    </header>
 
-      Пока это только вёрстка. Никакого JavaScript — ни кликов,
-      ни переходов, ни выбора дня. Всё статично.
+    <nav class="booking-progress" aria-label="Этапы записи">
+        <ol class="container progress-list">
+            <li class="progress-item progress-complete">
+                <span class="step-number" aria-hidden="true">✓</span>
+                <span>Мастер</span>
+            </li>
+            <li class="progress-item progress-complete">
+                <span class="step-number" aria-hidden="true">✓</span>
+                <span>Услуга</span>
+            </li>
+            <li class="progress-item progress-current" aria-current="step">
+                <span class="step-number">3</span>
+                <span>Дата и время</span>
+            </li>
+            <li class="progress-item">
+                <span class="step-number">4</span>
+                <span>Контакты</span>
+            </li>
+            <li class="progress-item">
+                <span class="step-number">5</span>
+                <span>Подтверждение</span>
+            </li>
+        </ol>
+    </nav>
 
-      Стили пишите в styles.css. Разметку — здесь.
-    -->
+    <main class="container booking-main">
+        <p class="step-label">ШАГ 3 ИЗ 5</p>
+        <h1 class="page-title">Выберите дату и время</h1>
+        <p class="page-description">Свободные слоты с учётом продолжительности выбранной услуги.</p>
 
-    <div class="page">
-      <!-- Начните отсюда. Разметьте шапку, основную область
-           с календарём и слотами, подвал. -->
-    </div>
-  </body>
+        <div class="booking-layout">
+            <section class="panel calendar-panel" aria-labelledby="calendar-title">
+                <h2 class="panel-title" id="calendar-title">Декабрь 2026</h2>
+                <div class="weekdays">
+                    <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span>
+                    <span>Пт</span><span>Сб</span><span>Вс</span>
+                </div>
+                <div class="calendar-grid" role="group" aria-label="Дни декабря">
+                    <button class="calendar-day" type="button" disabled>30</button>
+                    <button class="calendar-day" type="button" disabled>1</button>
+                    <button class="calendar-day" type="button" disabled>2</button>
+                    <button class="calendar-day" type="button" disabled>3</button>
+                    <button class="calendar-day" type="button" disabled>4</button>
+                    <button class="calendar-day" type="button" disabled>5</button>
+                    <button class="calendar-day" type="button" disabled>6</button>
+                    <button class="calendar-day" type="button" disabled>7</button>
+                    <button class="calendar-day" type="button" disabled>8</button>
+                    <button class="calendar-day" type="button" disabled>9</button>
+                    <button class="calendar-day" type="button" disabled>10</button>
+                    <button class="calendar-day" type="button" disabled>11</button>
+                    <button class="calendar-day" type="button" disabled>12</button>
+                    <button class="calendar-day" type="button" disabled>13</button>
+                    <button class="calendar-day" type="button" disabled>14</button>
+                    <button class="calendar-day" type="button" disabled>15</button>
+                    <button class="calendar-day" type="button" disabled>16</button>
+                    <button class="calendar-day" type="button" disabled>17</button>
+                    <button class="calendar-day" type="button" disabled>18</button>
+                    <button class="calendar-day" type="button" disabled>19</button>
+                    <button class="calendar-day" type="button" disabled>20</button>
+                    <button class="calendar-day" type="button" disabled>21</button>
+                    <input class="choice-input" type="radio" name="date" id="date-22" checked>
+                    <label class="calendar-day available-day" for="date-22" aria-label="22 декабря">22</label>
+                    <input class="choice-input" type="radio" name="date" id="date-23">
+                    <label class="calendar-day available-day" for="date-23" aria-label="23 декабря">23</label>
+                    <button class="calendar-day" type="button" disabled>24</button>
+                    <button class="calendar-day" type="button" disabled>25</button>
+                    <button class="calendar-day" type="button" disabled>26</button>
+                    <button class="calendar-day" type="button" disabled>27</button>
+                    <button class="calendar-day" type="button" disabled>28</button>
+                    <button class="calendar-day" type="button" disabled>29</button>
+                    <button class="calendar-day" type="button" disabled>30</button>
+                    <button class="calendar-day" type="button" disabled>31</button>
+                    <button class="calendar-day" type="button" disabled>1</button>
+                    <button class="calendar-day" type="button" disabled>2</button>
+                    <button class="calendar-day" type="button" disabled>3</button>
+                </div>
+                <p class="panel-note">22 и 23 декабря — доступные для записи даты</p>
+            </section>
+
+            <section class="panel time-panel" aria-label="Доступное время">
+                <div class="available-times">
+                    <h2 class="panel-title" id="time-title">22 декабря, вторник</h2>
+                    <p class="time-description">Выберите время начала визита</p>
+                    <div class="time-grid" role="group" aria-label="Время визита">
+                        <input class="choice-input" type="radio" name="time" id="time-1000">
+                        <label class="time-slot free-slot" for="time-1000">10:00</label>
+                        <button class="time-slot booked-slot" type="button" disabled>11:30 · занято</button>
+                        <button class="time-slot booked-slot" type="button" disabled>13:00 · занято</button>
+                        <button class="time-slot booked-slot" type="button" disabled>14:30 · занято</button>
+                        <button class="time-slot booked-slot" type="button" disabled>16:00 · занято</button>
+                        <button class="time-slot booked-slot" type="button" disabled>17:30 · занято</button>
+                    </div>
+                    <p class="panel-note">Серым отмечено занятое время.</p>
+                </div>
+                <div class="unavailable-times">
+                    <h2 class="panel-title">23 декабря, среда</h2>
+                    <div class="empty-message" role="status">
+                        <h3 class="empty-title">На эту дату нет свободных мест</h3>
+                        <p class="empty-description">Попробуйте 22 декабря или вернитесь к выбору мастера.</p>
+                    </div>
+                    <label class="button button-primary alternate-date" for="date-22">Выбрать другую дату</label>
+                    <button class="button button-secondary other-master" type="button">Другой мастер</button>
+                </div>
+            </section>
+        </div>
+        <div class="booking-actions">
+            <button class="button button-secondary back-button" type="button">Назад</button>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-columns">
+                <div class="footer-brand">
+                    <span class="logo footer-logo">FORMA</span>
+                    <p class="footer-description">Барбершоп и студия стиля</p>
+                </div>
+                <div class="footer-info">
+                    <h2 class="footer-heading">Контакты</h2>
+                    <p>Нижний Новгород, центр города</p>
+                    <p>Запись только онлайн</p>
+                </div>
+                <div class="footer-info">
+                    <h2 class="footer-heading">Режим работы</h2>
+                    <p>Ежедневно, 08:00–20:00</p>
+                </div>
+            </div>
+            <p class="copyright">© 2026 FORMA · Учебный проект</p>
+        </div>
+    </footer>
+</body>
 </html>
